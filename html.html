@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Tours a Machu Picchu con los mejores precios y experiencia premium. Reserva fácil y segura.">
+    <title>Cusco Adventure | Machu Picchu 2026</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Poppins:wght@300;400;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --carmesí: #C8102E;
+            --crema: #FDFBF7;
+            --tierra: #8B5A2B;
+            --verde: #2E5A44;
+            --oscuro: #1F1F1F;
+        }
+        * { margin:0; padding:0; box-sizing:border-box; }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: var(--crema);
+            color: var(--oscuro);
+            line-height: 1.6;
+        }
+        h1, h2, h3 { font-family: 'Montserrat', sans-serif; }
+
+        /* NAVEGACIÓN */
+        nav {
+            background: rgba(31,31,31,0.95);
+            position: fixed;
+            width: 100%;
+            z-index: 1000;
+            padding: 15px 0;
+        }
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            font-size: 1.6rem;
+            font-weight: 700;
+            color: white;
+        }
+        .logo span { color: var(--carmesí); }
+        .nav-links {
+            display: flex;
+            gap: 25px;
+            list-style: none;
+        }
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        .hamburger {
+            display: none;
+            font-size: 1.8rem;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* HERO */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), 
+                        url('https://images.unsplash.com/photo-1587595421260-30ac5a3feef2?auto=format&fit=crop&w=2000&q=80') center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        .hero-content h1 {
+            font-size: 4.2rem;
+            margin-bottom: 15px;
+        }
+        .hero-content p {
+            font-size: 1.4rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .btn {
+            background: var(--carmesí);
+            color: white;
+            padding: 16px 45px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(200,16,46,0.4);
+        }
+
+        /* Secciones */
+        section { padding: 90px 20px; }
+        .container { max-width: 1200px; margin: 0 auto; }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 50px;
+            color: var(--verde);
+        }
+
+        /* Tours */
+        .grid-tours {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.4s;
+        }
+        .card:hover {
+            transform: translateY(-12px);
+        }
+        .card img {
+            width: 100%;
+            height: 260px;
+            object-fit: cover;
+        }
+
+        /* Formulario */
+        .form-reserva {
+            background: white;
+            padding: 45px;
+            border-radius: 16px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        /* Botón WhatsApp */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            background: #25D366;
+            color: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 5px 20px rgba(37,211,102,0.5);
+            z-index: 999;
+            text-decoration: none;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-links { 
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: #1F1F1F;
+                flex-direction: column;
+                padding: 20px;
+            }
+            .nav-links.active { display: flex; }
+            .hamburger { display: block; }
+            .hero-content h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- NAV -->
+    <nav>
+        <div class="nav-container">
+            <div class="logo">Cusco<span>Adventure</span></div>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#tours">Tours</a></li>
+                <li><a href="#reserva">Reservar</a></li>
+                <li><a href="#galeria">Galería</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+            <div class="hamburger" onclick="toggleMenu()">☰</div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Machu Picchu te Espera</h1>
+            <p>Experiencias inolvidables con guías expertos y servicio premium</p>
+            <a href="#reserva" class="btn">Reservar Ahora</a>
+        </div>
+    </section>
+
+    <!-- Tours -->
+    <section id="tours">
+        <div class="container">
+            <h2 class="section-title">Nuestros Tours</h2>
+            <div class="grid-tours">
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1526392060635-9d6019884377?auto=format&fit=crop&w=800&q=80" alt="Tour Estándar">
+                    <div style="padding:25px;">
+                        <h3>Tour Estándar</h3>
+                        <p>La mejor opción calidad-precio</p>
+                        <ul style="margin:15px 0;">
+                            <li>✓ Tren Expedition</li>
+                            <li>✓ Entrada a Machu Picchu</li>
+                            <li>✓ Guía bilingüe</li>
+                        </ul>
+                        <strong style="font-size:2rem; color:var(--carmesí);">S/ 299</strong>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img src="https://images.unsplash.com/photo-1587595421260-30ac5a3feef2?auto=format&fit=crop&w=800&q=80" alt="Tour VIP">
+                    <div style="padding:25px;">
+                        <h3>Tour VIP Premium</h3>
+                        <p>La experiencia más exclusiva</p>
+                        <ul style="margin:15px 0;">
+                            <li>✓ Tren Vistadome</li>
+                            <li>✓ Almuerzo en hotel 5★</li>
+                            <li>✓ Guía privado</li>
+                            <li>✓ Transporte privado</li>
+                        </ul>
+                        <strong style="font-size:2rem; color:var(--carmesí);">S/ 899</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reserva -->
+    <section id="reserva" style="background:#f8f4ed;">
+        <div class="container">
+            <h2 class="section-title">Reserva tu Viaje</h2>
+            <form class="form-reserva" id="bookingForm">
+                <div style="display:grid; grid-template-columns:1fr 1fr; gap:20px;">
+                    <div>
+                        <label>Plan</label>
+                        <select id="plan" onchange="calcularTotal()" style="width:100%; padding:12px; margin:8px 0;">
+                            <option value="299">Estándar - S/299</option>
+                            <option value="899">VIP Premium - S/899</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>Tipo de Turista</label>
+                        <select id="tipo-turista" onchange="calcularTotal()" style="width:100%; padding:12px; margin:8px 0;">
+                            <option value="1">Internacional</option>
+                            <option value="0.85">Nacional (15% off)</option>
+                            <option value="0.70">Local Cusco (30% off)</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label>N° de Pasajeros</label>
+                        <input type="number" id="pasajeros" value="1" min="1" onchange="calcularTotal()" style="width:100%; padding:12px;">
+                    </div>
+                    <div>
+                        <label>Fecha del Viaje</label>
+                        <input type="date" id="fecha" style="width:100%; padding:12px;">
+                    </div>
+                </div>
+
+                <div style="margin:25px 0; padding:20px; background:#f0e9e0; border-radius:10px; text-align:center;">
+                    <p>Total estimado:</p>
+                    <h2 id="precio-calculado" style="color:var(--carmesí); font-size:2.5rem;">S/ 299.00</h2>
+                </div>
+
+                <button type="button" onclick="procesarReserva()" class="btn" style="width:100%;">Confirmar Reserva</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- WhatsApp -->
+    <a href="https://wa.me/51987654321" target="_blank" class="whatsapp-float">💬</a>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navLinks').classList.toggle('active');
+        }
+
+        function calcularTotal() {
+            const plan = parseFloat(document.getElementById('plan').value);
+            const descuento = parseFloat(document.getElementById('tipo-turista').value);
+            const pasajeros = parseInt(document.getElementById('pasajeros').value) || 1;
+            const total = (plan * descuento * pasajeros).toFixed(2);
+            document.getElementById('precio-calculado').textContent = `S/ ${total}`;
+        }
+
+        function procesarReserva() {
+            const nombre = prompt("Ingresa tu nombre completo:");
+            if (nombre) {
+                alert(`¡Gracias ${nombre}!\nTu reserva ha sido registrada. Te contactaremos pronto por WhatsApp.`);
+            }
+        }
+
+        // Fecha mínima
+        document.getElementById('fecha').min = new Date().toISOString().split('T')[0];
+
+        // Calcular al cargar
+        window.onload = calcularTotal;
+    </script>
+</body>
+</html>
